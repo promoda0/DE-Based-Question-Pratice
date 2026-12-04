@@ -1,4 +1,4 @@
-"""Question 1 — Find All Unique Pairs with Target Sum
+r"""Question 1 — Find All Unique Pairs with Target Sum
 Problem statement
 Given an integer array nums sorted in non-decreasing order and an integer target, identify all distinct pairs of elements whose cumulative sum equals the specified target.
 
@@ -58,6 +58,39 @@ Evaluation criteria: Correctness, edge-case handling, algorithmic efficiency, re
 
 """
 
+def find_unique_pairs(
+    nums: list[int],
+    target: int
+) -> list[tuple[int, int]]:
+    if len(nums) < 2:
+        return []
+
+    left = 0
+    right = len(nums) - 1
+    result = []
+
+    while left < right:
+        current_sum = nums[left] + nums[right]
+        if current_sum == target:
+            result.append((nums[left], nums[right]))
+            left += 1
+            right -= 1
+
+            while left < right and nums[left] == nums[left - 1]:
+                left += 1
+
+            while left < right and nums[right] == nums[right + 1]:
+                right -= 1
+
+        elif current_sum < target:
+            left += 1
+
+        else:
+            right -= 1
+    return result
 
 
+nums = [-5, -3, -3, 0, 1, 2, 2, 4, 4, 6, 8]
+target = 3
 
+print(find_unique_pairs(nums, target))
